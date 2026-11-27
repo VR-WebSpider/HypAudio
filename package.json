@@ -1,0 +1,36 @@
+{
+  "name": "com.webspiderstudios.hypaudio",
+  "version": "1.0.0",
+  "displayName": "HYP Audio Studio & Spatial Sound Engine",
+  "description": "Professional procedural sound FX & Foley generator, interactive dynamic stem player, and 3D spatial acoustic engine by WebSpider Studios. Designed for high-fidelity audio design in Unity 6, 2022 LTS, and 2021 LTS.",
+  "unity": "2021.3",
+  "unityRelease": "0f1",
+  "documentationUrl": "https://hypaudio.webspiderstudios.com/docs",
+  "changelogUrl": "https://hypaudio.webspiderstudios.com/changelog",
+  "licensesUrl": "https://hypaudio.webspiderstudios.com/license",
+  "keywords": [
+    "audio",
+    "sound",
+    "foley",
+    "spatial audio",
+    "sound design",
+    "music",
+    "stem",
+    "procedural audio",
+    "audio manager",
+    "webspider",
+    "hyp"
+  ],
+  "author": {
+    "name": "WebSpider Studios",
+    "email": "contact@webspiderstudios.com",
+    "url": "https://hypaudio.webspiderstudios.com"
+  },
+  "samples": [
+    {
+      "displayName": "HYP Audio Interactive Showcase",
+      "description": "Interactive demo scene featuring dynamic multi-stem music transitions, 3D spatial zones with acoustic occlusion, and procedural Foley variations.",
+      "path": "Samples~/Demo"
+    }
+  ]
+}

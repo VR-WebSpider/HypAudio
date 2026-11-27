@@ -1,0 +1,16 @@
+# Unity temporary files & OS artifacts
+[Bb]uild/
+[Bb]uilds/
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]in/
+.vs/
+.idea/
+*.csproj
+*.unityproj
+*.sln
+*.userprefs
+*.DS_Store
+Thumbs.db
+*.log

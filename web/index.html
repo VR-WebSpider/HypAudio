@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HYP Audio // Procedural Sound Engine & Unity Plugin</title>
+  <meta name="description" content="High-performance procedural Foley generator, dynamic stem music cross-fader, and 3D spatial acoustic engine for Unity and modern game engines. By WebSpider Studios.">
+  <link rel="icon" type="image/png" href="assets/logo-hypaudio.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Outfit', sans-serif; background-color: #0b0d13; color: #f1f5f9; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .gradient-glow { background: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.15) 0%, transparent 70%); }
+    .card-border { border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(18, 22, 32, 0.7); backdrop-filter: blur(12px); }
+  </style>
+</head>
+<body class="min-h-screen gradient-glow selection:bg-blue-500 selection:text-white">
+
+  <!-- Header -->
+  <header class="border-b border-white/5 py-4 px-6 md:px-12 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <img src="assets/logo-hypaudio.png" alt="HYP Audio" class="w-9 h-9 object-contain rounded-lg">
+      <div>
+        <span class="text-lg font-bold tracking-tight text-white">HYP AUDIO</span>
+        <span class="text-[10px] ml-2 px-2 py-0.5 rounded bg-blue-500/20 text-blue-400 font-mono border border-blue-500/30">PORTFOLIO EDITION</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-4 text-xs font-mono">
+      <a href="https://github.com/VR-WebSpider/HypAudio" target="_blank" class="text-slate-400 hover:text-white transition">GitHub Repo</a>
+      <a href="https://hyp.webspiderstudios.com" target="_blank" class="text-slate-400 hover:text-white transition">HYP Suite</a>
+      <a href="#install" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold transition">Get Plugin</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="max-w-6xl mx-auto px-6 py-16 md:py-24 text-center">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-mono mb-6">
+      <span>●</span> OPEN SOURCE MIT // UNITY 6 & MULTI-PLATFORM
+    </div>
+    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight max-w-4xl mx-auto leading-tight">
+      Procedural Foley Synthesis & <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400">3D Spatial Acoustics</span> for Game Engines
+    </h1>
+    <p class="mt-6 text-slate-400 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+      A dockable Unity audio authoring studio and zero-allocation runtime acoustic pipeline. Engineered for technical game designers, AAA/AA audio programming, and dynamic procedural sound design.
+    </p>
+
+    <!-- Call to Actions -->
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <a href="#interactive-demo" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold transition shadow-lg shadow-blue-500/20">
+        Audition Web Audio Demo
+      </a>
+      <a href="https://github.com/VR-WebSpider/HypAudio" target="_blank" class="px-6 py-3 rounded-xl card-border hover:bg-white/5 text-slate-200 font-bold transition">
+        View on GitHub
+      </a>
+      <a href="https://hyptrack.webspiderstudios.com" target="_blank" class="px-6 py-3 rounded-xl card-border hover:bg-white/5 text-slate-300 font-medium transition text-sm">
+        Standalone DAW (HypTrack)
+      </a>
+    </div>
+
+    <!-- Live Interactive Browser Synthesizer Demo -->
+    <section id="interactive-demo" class="mt-20 text-left card-border rounded-2xl p-6 md:p-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-white/5 gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2">
+            <span>🎛️</span> In-Browser Procedural Synth Sandbox
+          </h2>
+          <p class="text-xs text-slate-400 mt-1">
+            Test the pure procedural DSP algorithms running live via the Web Audio API (identical to our Unity C# runtime).
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-mono text-emerald-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> DSP Engine Active
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 mt-6">
+        <button onclick="playSynth('ui')" class="p-4 rounded-xl card-border hover:border-blue-500/50 hover:bg-blue-500/10 text-center transition group">
+          <div class="text-2xl mb-1">👆</div>
+          <div class="text-xs font-bold text-slate-200 group-hover:text-blue-400">UI Click</div>
+          <div class="text-[10px] text-slate-500 font-mono mt-0.5">Exponential Decay</div>
+        </button>
+
+        <button onclick="playSynth('laser')" class="p-4 rounded-xl card-border hover:border-blue-500/50 hover:bg-blue-500/10 text-center transition group">
+          <div class="text-2xl mb-1">⚡</div>
+          <div class="text-xs font-bold text-slate-200 group-hover:text-blue-400">Laser Beam</div>
+          <div class="text-[10px] text-slate-500 font-mono mt-0.5">Chirp FM Saturation</div>
+        </button>
+
+        <button onclick="playSynth('impact')" class="p-4 rounded-xl card-border hover:border-blue-500/50 hover:bg-blue-500/10 text-center transition group">
+          <div class="text-2xl mb-1">💥</div>
+          <div class="text-xs font-bold text-slate-200 group-hover:text-blue-400">Heavy Impact</div>
+          <div class="text-[10px] text-slate-500 font-mono mt-0.5">Low-Pass Filtered</div>
+        </button>
+
+        <button onclick="playSynth('explosion')" class="p-4 rounded-xl card-border hover:border-blue-500/50 hover:bg-blue-500/10 text-center transition group">
+          <div class="text-2xl mb-1">💣</div>
+          <div class="text-xs font-bold text-slate-200 group-hover:text-blue-400">Explosion</div>
+          <div class="text-[10px] text-slate-500 font-mono mt-0.5">Brownian Rumble</div>
+        </button>
+
+        <button onclick="playSynth('powerup')" class="p-4 rounded-xl card-border hover:border-blue-500/50 hover:bg-blue-500/10 text-center transition group">
+          <div class="text-2xl mb-1">✨</div>
+          <div class="text-xs font-bold text-slate-200 group-hover:text-blue-400">Power Up</div>
+          <div class="text-[10px] text-slate-500 font-mono mt-0.5">Arpeggiated Sheen</div>
+        </button>
+
+        <button onclick="playSynth('footstep')" class="p-4 rounded-xl card-border hover:border-blue-500/50 hover:bg-blue-500/10 text-center transition group">
+          <div class="text-2xl mb-1">👟</div>
+          <div class="text-xs font-bold text-slate-200 group-hover:text-blue-400">Footstep (Stone)</div>
+          <div class="text-[10px] text-slate-500 font-mono mt-0.5">Resonant Body</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Technical Architecture Highlights for Technical Game Designers / InnoGames -->
+    <section class="mt-20 text-left">
+      <h2 class="text-2xl font-bold text-white mb-2">Technical Game Audio Architecture</h2>
+      <p class="text-sm text-slate-400 mb-8">Designed to solve production performance bottlenecks in real-time game audio engines.</p>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl card-border">
+          <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold text-lg mb-4">01</div>
+          <h3 class="font-bold text-base text-white mb-2">Zero-Allocation Pool</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Eliminates Garbage Collection spikes during chaotic combat scenes by recycling managed audio emitter components through an internal pre-allocated queue.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl card-border">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold text-lg mb-4">02</div>
+          <h3 class="font-bold text-base text-white mb-2">DSP Clock Synchronization</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Dynamic stem music cross-fading schedules multi-track layers sample-accurately on <code class="text-indigo-300 font-mono">AudioSettings.dspTime</code>, avoiding phase drift between drums and ambient beds.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl card-border">
+          <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center font-bold text-lg mb-4">03</div>
+          <h3 class="font-bold text-base text-white mb-2">Physical Occlusion</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Acoustic raycasters continuously test sightlines between listener and emitters, dynamically modulating a low-pass filter to realistically muffle sounds behind obstacles.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unity Installation Guide -->
+    <section id="install" class="mt-20 text-left card-border rounded-2xl p-8">
+      <h2 class="text-2xl font-bold text-white mb-2">Installation & Integration</h2>
+      <p class="text-sm text-slate-400 mb-6">Install into any Unity 2021.3 LTS, 2022.3 LTS, or Unity 6 project.</p>
+
+      <div class="space-y-4">
+        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/5">
+          <div class="text-xs font-mono text-slate-400 mb-1">Option 1: Unity Package Manager (via Git URL)</div>
+          <div class="flex items-center justify-between gap-2 bg-black/40 p-2.5 rounded-lg border border-white/5">
+            <code class="text-xs font-mono text-blue-400 select-all">https://github.com/VR-WebSpider/HypAudio.git</code>
+            <button onclick="copyToClipboard('https://github.com/VR-WebSpider/HypAudio.git')" class="text-xs font-mono px-3 py-1 rounded bg-blue-600 hover:bg-blue-500 text-white transition">Copy</button>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/5">
+          <div class="text-xs font-mono text-slate-400 mb-1">Option 2: Direct Folder Drag & Drop</div>
+          <p class="text-xs text-slate-400">
+            Download the repository zip and drop the <code class="text-slate-300 font-mono">HypAudio</code> directory directly into your project's <code class="text-slate-300 font-mono">Assets/Plugins/HypAudio</code> folder.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5 py-8 text-center text-xs text-slate-500 font-mono">
+    HYP Audio // WebSpider Studios // Released under MIT License
+  </footer>
+
+  <!-- Web Audio Synthesizer Script -->
+  <script>
+    let audioCtx = null;
+    function getAudioContext() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playSynth(type) {
+      const ctx = getAudioContext();
+      const now = ctx.currentTime;
+
+      if (type === 'ui') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.setValueAtTime(950, now);
+        osc.frequency.exponentialRampToValueAtTime(250, now + 0.05);
+        gain.gain.setValueAtTime(0.4, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.06);
+      } else if (type === 'laser') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(2200, now);
+        osc.frequency.exponentialRampToValueAtTime(120, now + 0.18);
+        gain.gain.setValueAtTime(0.3, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.19);
+      } else if (type === 'impact') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.setValueAtTime(140, now);
+        osc.frequency.exponentialRampToValueAtTime(35, now + 0.3);
+        gain.gain.setValueAtTime(0.6, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.31);
+      } else if (type === 'explosion') {
+        const bufferSize = ctx.sampleRate * 1.0;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        let last = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          last = (last + (0.02 * white)) / 1.02;
+          data[i] = last * 3.5;
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.7, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.0);
+        noise.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start(now);
+      } else if (type === 'powerup') {
+        const notes = [261.63, 329.63, 392.00, 523.25, 659.25];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const startTime = now + idx * 0.08;
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, startTime);
+          gain.gain.setValueAtTime(0.3, startTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(startTime);
+          osc.stop(startTime + 0.26);
+        });
+      } else if (type === 'footstep') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.setValueAtTime(280, now);
+        osc.frequency.exponentialRampToValueAtTime(80, now + 0.12);
+        gain.gain.setValueAtTime(0.5, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.13);
+      }
+    }
+
+    function copyToClipboard(text) {
+      navigator.clipboard.writeText(text);
+      alert('Copied Git URL to clipboard: ' + text);
+    }
+  </script>
+</body>
+</html>
